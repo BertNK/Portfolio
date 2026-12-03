@@ -5,14 +5,14 @@ class SplitRow extends HTMLElement {
     this.shadowRoot.innerHTML = `
       <style>
         :host { display: block; width: 100%; height: 100%; }
-        .row { display: flex; width: 100%; height: 100%; gap: 10px; }
+        .row { display: flex; width: 100%; height: 100%; gap: 14px; }
         slot { display: contents; }
         ::slotted(.panel) { flex: 1 1 0; transition: flex-grow .48s cubic-bezier(.2,.75,.2,1); }
         :host([active="left"]) ::slotted(.panel-left),
         :host([active="right"]) ::slotted(.panel-right) { flex-grow: 3; }
         @media (max-width: 760px) {
           :host { height: auto; min-height: 0; }
-          .row { display: grid; grid-template-columns: 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 9px; }
+          .row { display: grid; grid-template-columns: 1fr; gap: 14px; }
           ::slotted(.panel) { min-height: 0; }
         }
         @media (prefers-reduced-motion: reduce) {
@@ -86,6 +86,7 @@ customElements.define("split-row", SplitRow);
 const translations = {
   en: {
     "header.home": "Bert Nikkelen, home", "header.note": "ICT student / Software developer", "header.talk": "Let’s talk",
+    "season.label": "Seasonal theme", "season.none": "Default", "season.christmas": "Christmas",
     "row.one": "Introduction and work", "row.two": "Skills and interests", "row.three": "Contact and previous design",
     "intro.aria": "Introduction. Expand panel.", "intro.label": "01 / INTRODUCTION", "intro.eyebrow": "Software development student at ROC Technovium in Nijmegen", "intro.title": "Hi, I’m", "intro.name": "Bert.", "intro.description": "I build thoughtful software and enjoy finding out how things work—from clean interfaces to the systems behind them.", "intro.link": "Find me on LinkedIn",
     "work.aria": "Selected work. Expand panel.", "work.label": "02 / WHAT I MAKE", "work.eyebrow": "From idea to working product", "work.title1": "Make it", "work.title2": "useful.", "work.description": "Full-stack projects, web experiences, and experiments that turn a good question into something people can use.", "work.link": "Explore my GitHub",
@@ -99,6 +100,7 @@ const translations = {
   },
   nl: {
     "header.home": "Bert Nikkelen, startpagina", "header.note": "ICT-student / Softwareontwikkelaar", "header.talk": "Neem contact op",
+    "season.label": "Seizoensthema", "season.none": "Standaard", "season.christmas": "Kerst",
     "row.one": "Introductie en werk", "row.two": "Vaardigheden en interesses", "row.three": "Contact en vorige vormgeving",
     "intro.aria": "Introductie. Paneel uitklappen.", "intro.label": "01 / INTRODUCTIE", "intro.eyebrow": "Student softwareontwikkeling aan ROC Technovium in Nijmegen", "intro.title": "Hoi, ik ben", "intro.name": "Bert.", "intro.description": "Ik bouw doordachte software en ontdek graag hoe dingen werken—van overzichtelijke interfaces tot de systemen erachter.", "intro.link": "Bekijk mijn LinkedIn",
     "work.aria": "Geselecteerd werk. Paneel uitklappen.", "work.label": "02 / WAT IK MAAK", "work.eyebrow": "Van idee naar werkend product", "work.title1": "Maak het", "work.title2": "bruikbaar.", "work.description": "Full-stackprojecten, webervaringen en experimenten die een goede vraag omzetten in iets waar mensen echt iets aan hebben.", "work.link": "Bekijk mijn GitHub",
@@ -134,7 +136,7 @@ function applyTheme(theme) {
   root.dataset.theme = theme;
   themeButton.setAttribute("aria-pressed", String(theme === "dark"));
   themeButton.setAttribute("aria-label", translations[currentLanguage][theme === "dark" ? "theme.light" : "theme.dark"]);
-  themeMeta.setAttribute("content", theme === "dark" ? "#151c1b" : "#f2f0e9");
+  themeMeta.setAttribute("content", theme === "dark" ? "#0e1418" : "#e9efe9");
 }
 
 function applyLanguage(language) {

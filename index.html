@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f0e9">
+  <meta name="theme-color" content="#e9efe9">
   <meta name="description" content="The portfolio of Bert Nikkelen, software developer.">
   <title>Bert Nikkelen — Software Developer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
   <script>
     (function () {
       var theme = null, lang = null;
@@ -19,11 +20,26 @@
     })();
   </script>
   <link rel="stylesheet" href="main.css">
+  <script src="christmas.js" defer></script>
+  <script src="halloween.js" defer></script>
+  <script src="sakura.js" defer></script>
   <script src="script.js" defer></script>
+  <script src="seasons.js" defer></script>
 </head>
 <body>
   <header class="site-header">
-    <div class="wordmark"><span class="wordmark-mark">B.</span><span>Bert Nikkelen</span></div>
+    <div class="wordmark">
+      <details class="season-picker" id="season-picker">
+        <summary class="wordmark-mark" aria-label="Seasonal theme" data-i18n-aria="season.label"><span>B.</span></summary>
+        <div class="season-options">
+          <label><input type="radio" name="season" value="none" checked><span data-i18n="season.none">Default</span></label>
+          <label><input type="radio" name="season" value="christmas"><span data-i18n="season.christmas">Christmas</span></label>
+          <label><input type="radio" name="season" value="halloween"><span>Halloween</span></label>
+          <label><input type="radio" name="season" value="sakura"><span>Sakura</span></label>
+        </div>
+      </details>
+      <span>Bert Nikkelen</span>
+    </div>
     <div class="header-actions">
       <button class="header-button lang-button" id="lang-toggle" type="button" aria-label="Switch language to Dutch"><span class="lang-label">EN</span></button>
       <button class="header-button theme-button" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
@@ -32,6 +48,7 @@
       </button>
     </div>
   </header>
+  <div class="season-overlay" id="season-overlay" aria-hidden="true"></div>
 
   <main id="top" class="portfolio-grid" aria-label="Portfolio sections">
     <split-row class="row row-one" aria-label="Introduction and work" data-i18n-aria="row.one">
@@ -43,17 +60,15 @@
           <p class="panel-description" data-i18n="intro.description">I build thoughtful software and enjoy finding out how things work—from clean interfaces to the systems behind them.</p>
           <a class="text-link" href="https://www.linkedin.com/in/bert-nikkelen-708283256/" target="_blank" rel="noreferrer"><span data-i18n="intro.link">Find me on LinkedIn</span><span aria-hidden="true">↗</span></a>
         </div>
-        <span class="panel-index" aria-hidden="true">01</span>
       </article>
       <article class="panel panel-lime panel-right" slot="right" tabindex="0" aria-label="Selected work. Expand panel." data-i18n-aria="work.aria">
-        <div class="panel-topline"><span data-i18n="work.label">02 / WHAT I MAKE</span><span class="panel-symbol" aria-hidden="true">↗</span></div>
+        <div class="panel-topline"><span data-i18n="work.label">02 / WHAT I MAKE</span><a class="panel-symbol panel-symbol-link" href="https://github.com/BertNK" target="_blank" rel="noreferrer" aria-label="Explore my GitHub" data-i18n-aria="work.link">↗</a></div>
         <div class="panel-copy">
           <p class="eyebrow" data-i18n="work.eyebrow">From idea to working product</p>
           <h2><span data-i18n="work.title1">Make it</span><br><span data-i18n="work.title2">useful.</span></h2>
           <p class="panel-description" data-i18n="work.description">Full-stack projects, web experiences, and experiments that turn a good question into something people can use.</p>
           <a class="text-link" href="https://github.com/BertNK" target="_blank" rel="noreferrer"><span data-i18n="work.link">Explore my GitHub</span><span aria-hidden="true">↗</span></a>
         </div>
-        <span class="panel-index" aria-hidden="true">02</span>
       </article>
     </split-row>
 
@@ -66,7 +81,6 @@
           <p class="panel-description" data-i18n="skills.description">I work across front end and back end, learning new tools by building real projects.</p>
           <div class="skill-list" aria-label="Languages and tools" data-i18n-aria="skills.list"><span>C</span><span>C#</span><span>C++</span><span>Python</span><span>Lua</span><span>Java</span><span>JavaScript</span><span>HTML/CSS</span><span>Vue</span><span>Nuxt</span><span>OutSystems</span></div>
         </div>
-        <span class="panel-index" aria-hidden="true">03</span>
       </article>
       <article class="panel panel-paper panel-right" slot="right" tabindex="0" aria-label="Beyond the screen. Expand panel." data-i18n-aria="outside.aria">
         <div class="panel-topline"><span data-i18n="outside.label">04 / OFF-SCREEN</span><span class="panel-symbol" aria-hidden="true">◌</span></div>
@@ -76,7 +90,6 @@
           <p class="panel-description" data-i18n="outside.description">Curiosity takes me into technology, hardware, creative projects, and lighting control with ChamSys MagicQ.</p>
           <a class="text-link" href="https://chamsyslighting.com/" target="_blank" rel="noreferrer"><span data-i18n="outside.link">A current interest</span><span aria-hidden="true">↗</span></a>
         </div>
-        <span class="panel-index" aria-hidden="true">04</span>
       </article>
     </split-row>
 
@@ -89,7 +102,6 @@
           <p class="panel-description" data-i18n="contact.description">I’m always happy to talk about software, ideas, and what we could build together.</p>
           <a class="text-link" href="mailto:bertnikkelen1@gmail.com"><span data-i18n="contact.link">bertnikkelen1@gmail.com</span><span aria-hidden="true">↗</span></a>
         </div>
-        <span class="panel-index" aria-hidden="true">05</span>
       </article>
       <article class="panel panel-violet panel-right" slot="right" tabindex="0" aria-label="Previous website design. Expand panel." data-i18n-aria="archive.aria">
         <div class="panel-topline"><span data-i18n="archive.label">06 / THE ARCHIVE</span><span class="panel-symbol" aria-hidden="true">↶</span></div>
@@ -99,7 +111,6 @@
           <p class="panel-description" data-i18n="archive.description">Want to see the previous version of this site? It’s still here, preserved as it was.</p>
           <a class="text-link" href="/old/"><span data-i18n="archive.link">Visit the old design</span><span aria-hidden="true">↗</span></a>
         </div>
-        <span class="panel-index" aria-hidden="true">06</span>
       </article>
     </split-row>
   </main>
